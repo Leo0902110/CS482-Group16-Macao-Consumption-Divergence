@@ -1,0 +1,5 @@
+﻿cluster_id,camp_main_cn,camp_main_en,cluster_cn,cluster_en,n_industries,members_cn,members_en,mean_cum_change_pct,median_cum_change_pct,mean_monthly_vol_pct,mean_index_2026_10
+1,增长大类,Growth Macro-Group,旅客高弹性增长型,Tourism-Elastic Growth,2,化妆品及卫生用品、钟表及珠宝,"Cosmetics & Sanitary Articles; Watches, Clocks & Jewellery",30.01,30.01,19.27,130.01
+2,增长大类,Growth Macro-Group,本地刚需稳健型,Local-Demand Resilient,5,零售业_其他、药房、茶餐厅及粥面店、饮食业_其他、日韩餐厅,"Retail - Others; Pharmacy; Local Cafe, Congee & Noodle; Restaurants - Others; Japanese & Korean Restaurant",8.87,5.26,9.49,108.87
+3,承压大类,Pressured Macro-Group,结构承压型,Structurally Pressured,7,快餐店、成人服装、超级市场、西式餐厅、皮具、百货、中式酒楼饭店,Fast-food Restaurant; Adults' Clothing; Supermarket; Western Restaurant; Leather Goods; Department Store; Chinese Restaurant,-19.3,-21.32,16.0,80.7
+4,承压大类,Pressured Macro-Group,深度收缩型,Deep Contraction,1,鞋类,Footwear,-30.83,-30.83,26.28,69.17
