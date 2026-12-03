@@ -61,8 +61,8 @@
 
 ```bash
 # 1. 克隆仓库
-git clone <你的仓库地址>
-cd <仓库目录>
+git clone https://github.com/Leo0902110/CS482-Group16-Macao-Consumption-Divergence.git
+cd CS482-Group16-Macao-Consumption-Divergence
 
 # 2. 创建并激活虚拟环境（可选但推荐）
 python -m venv .venv
