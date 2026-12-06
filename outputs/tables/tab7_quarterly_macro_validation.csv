@@ -1,0 +1,11 @@
+﻿target_code,target_cn,target_en,n_quarters,r_retail_sales,p_retail_sales,r_per_capita_spend,p_per_capita_spend,r_overnight_spend,p_overnight_spend,r_sameday_spend,p_sameday_spend,r_shopping_spend,p_shopping_spend,r_gaming_rev,p_gaming_rev
+retail_total,零售业（总计）,Retail Trade Total,11,0.949,0.0,0.721,0.0122,0.778,0.0048,0.517,0.1031,0.828,0.0016,0.229,0.4982
+food_total,饮食业（总计）,Restaurants Total,11,0.703,0.0158,0.012,0.9712,0.559,0.0739,0.26,0.4393,0.203,0.5501,0.369,0.2635
+C1_mean,阵营1均值（旅客高弹性）,C1 Mean (Tourism-Elastic),11,0.884,0.0003,0.421,0.1978,0.747,0.0082,0.758,0.0068,0.468,0.1467,0.52,0.101
+C2_mean,阵营2均值（本地刚需）,C2 Mean (Local-Resilient),11,0.681,0.021,0.139,0.6843,0.789,0.0039,0.174,0.6084,0.206,0.5429,0.53,0.0936
+C3_mean,阵营3均值（结构承压）,C3 Mean (Structurally Pressured),11,0.809,0.0026,0.594,0.0539,0.63,0.0376,0.279,0.4063,0.748,0.0081,0.091,0.7897
+retail_cosmetics,化妆品及卫生用品,Cosmetics & Sanitary,11,0.74,0.0093,0.257,0.4452,0.665,0.0255,0.694,0.0179,0.247,0.4639,0.558,0.0746
+retail_watches_jewellery,钟表及珠宝,Watches & Jewellery,11,0.944,0.0,0.525,0.097,0.765,0.0061,0.761,0.0065,0.616,0.0435,0.456,0.1586
+food_cha_chaan_teng,茶餐厅及粥面店,"Cafe, Congee & Noodle",11,0.243,0.4721,-0.385,0.2423,0.46,0.1549,0.013,0.9688,-0.319,0.3385,0.622,0.041
+food_chinese,中式酒楼饭店,Chinese Restaurant,11,0.664,0.0259,0.316,0.343,0.47,0.1444,0.069,0.8397,0.507,0.1116,-0.024,0.9431
+retail_dept_store,百货,Department Store,11,0.485,0.1308,0.605,0.0484,0.363,0.2725,-0.078,0.8199,0.663,0.0263,-0.284,0.3977
