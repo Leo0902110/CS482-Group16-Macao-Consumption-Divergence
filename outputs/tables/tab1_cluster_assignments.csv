@@ -1,0 +1,16 @@
+﻿industry_code,sector_cn,industry_cn,industry_en,camp_main_cn,camp_main_en,cluster_id,cluster_cn,cluster_en,real_index_2025_01,real_index_2026_10,cum_change_pct,monthly_vol_pct,share_negative_mom_pct
+retail_cosmetics,零售业,化妆品及卫生用品,Cosmetics & Sanitary Articles,增长大类,Growth Macro-Group,1,旅客高弹性增长型,Tourism-Elastic Growth,100.0,134.35,34.35,14.58,42.4
+retail_watches_jewellery,零售业,钟表及珠宝,"Watches, Clocks & Jewellery",增长大类,Growth Macro-Group,1,旅客高弹性增长型,Tourism-Elastic Growth,100.0,125.67,25.67,23.96,45.5
+retail_others,零售业,零售业_其他,Retail - Others,增长大类,Growth Macro-Group,2,本地刚需稳健型,Local-Demand Resilient,100.0,123.95,23.95,11.28,45.5
+retail_pharmacy,零售业,药房,Pharmacy,增长大类,Growth Macro-Group,2,本地刚需稳健型,Local-Demand Resilient,100.0,108.98,8.98,13.54,45.5
+food_cha_chaan_teng,饮食业,茶餐厅及粥面店,"Local Cafe, Congee & Noodle",增长大类,Growth Macro-Group,2,本地刚需稳健型,Local-Demand Resilient,100.0,105.26,5.26,6.86,42.4
+food_others,饮食业,饮食业_其他,Restaurants - Others,增长大类,Growth Macro-Group,2,本地刚需稳健型,Local-Demand Resilient,100.0,103.81,3.81,7.05,42.4
+food_jp_kr,饮食业,日韩餐厅,Japanese & Korean Restaurant,增长大类,Growth Macro-Group,2,本地刚需稳健型,Local-Demand Resilient,100.0,102.36,2.36,8.71,45.5
+food_fast_food,饮食业,快餐店,Fast-food Restaurant,承压大类,Pressured Macro-Group,3,结构承压型,Structurally Pressured,100.0,91.4,-8.6,10.33,48.5
+retail_clothing,零售业,成人服装,Adults' Clothing,承压大类,Pressured Macro-Group,3,结构承压型,Structurally Pressured,100.0,89.22,-10.78,21.65,39.4
+retail_supermarket,零售业,超级市场,Supermarket,承压大类,Pressured Macro-Group,3,结构承压型,Structurally Pressured,100.0,82.5,-17.5,11.32,39.4
+food_western,饮食业,西式餐厅,Western Restaurant,承压大类,Pressured Macro-Group,3,结构承压型,Structurally Pressured,100.0,78.68,-21.32,14.59,45.5
+retail_leather,零售业,皮具,Leather Goods,承压大类,Pressured Macro-Group,3,结构承压型,Structurally Pressured,100.0,74.76,-25.24,19.02,51.5
+retail_dept_store,零售业,百货,Department Store,承压大类,Pressured Macro-Group,3,结构承压型,Structurally Pressured,100.0,74.27,-25.73,19.33,42.4
+food_chinese,饮食业,中式酒楼饭店,Chinese Restaurant,承压大类,Pressured Macro-Group,3,结构承压型,Structurally Pressured,100.0,74.08,-25.92,15.74,45.5
+retail_footwear,零售业,鞋类,Footwear,承压大类,Pressured Macro-Group,4,深度收缩型,Deep Contraction,100.0,69.17,-30.83,26.28,36.4

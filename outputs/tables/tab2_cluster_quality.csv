@@ -1,0 +1,24 @@
+﻿family,distance,linkage_or_algo,window,k,silhouette,cluster_sizes,ari_vs_primary
+hierarchical,euclidean_log,ward,2024-01~2026-10,2,0.397,8|7,
+hierarchical,euclidean_log,ward,2024-01~2026-10,3,0.333,7|7|1,
+hierarchical,euclidean_log,ward,2024-01~2026-10,4,0.32,7|5|2|1,1.0
+hierarchical,euclidean_log,ward,2024-01~2026-10,5,0.343,5|5|2|2|1,
+hierarchical,euclidean_log,ward,2024-01~2026-10,6,0.348,5|3|2|2|2|1,
+hierarchical,correlation_growth,average,2024-01~2026-10,2,0.508,10|5,
+hierarchical,correlation_growth,average,2024-01~2026-10,3,0.552,10|3|2,
+hierarchical,correlation_growth,average,2024-01~2026-10,4,0.429,8|3|2|2,0.265
+hierarchical,correlation_growth,average,2024-01~2026-10,5,0.403,8|2|2|2|1,
+hierarchical,correlation_growth,average,2024-01~2026-10,6,0.388,7|2|2|2|1|1,
+hierarchical,dtw_log,average,2024-01~2026-10,2,0.43,8|7,
+hierarchical,dtw_log,average,2024-01~2026-10,3,0.339,7|7|1,
+hierarchical,dtw_log,average,2024-01~2026-10,4,0.352,7|5|2|1,0.551
+hierarchical,dtw_log,average,2024-01~2026-10,5,0.33,5|5|2|2|1,
+hierarchical,dtw_log,average,2024-01~2026-10,6,0.324,5|4|2|2|1|1,
+kmeans,euclidean_log,kmeans,2024-01~2026-10,2,0.397,8|7,
+kmeans,euclidean_log,kmeans,2024-01~2026-10,3,0.333,7|7|1,
+kmeans,euclidean_log,kmeans,2024-01~2026-10,4,0.32,7|5|2|1,1.0
+kmeans,euclidean_log,kmeans,2024-01~2026-10,5,0.343,5|5|2|2|1,
+kmeans,euclidean_log,kmeans,2024-01~2026-10,6,0.348,5|3|2|2|2|1,
+robustness,euclidean_log,ward,2025-01~2026-10,4,0.354,7|5|2|1,1.0
+robustness,euclidean_log,ward,leave-one-month-out (mean),4,,-,0.987
+robustness,euclidean_log,ward,leave-one-month-out (min),4,,-,0.551
