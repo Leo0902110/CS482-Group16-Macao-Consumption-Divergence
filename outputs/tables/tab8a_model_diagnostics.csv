@@ -1,0 +1,12 @@
+﻿cluster_id,target_code,target_cn,target_en,n,k,max_vif,r2,adj_r2,durbin_watson,dw_ok_1p5_2p5,jarque_bera_p,shapiro_p,resid_normal_5pct,breusch_pagan_p,homoskedastic_5pct,ols_cv_rmse,ols_cv_mae,ols_cv_mape_pct,ridge_alpha,ridge_cv_rmse,ridge_cv_mae,ridge_cv_mape_pct,ridge_rmse_improve_pct
+1,C1_mean,阵营1均值：旅客高弹性增长型,C1 Mean: Tourism-Elastic Growth,34,7,4.417,0.702,0.635,0.603,False,0.9054,0.9726,True,0.4362,True,0.1998,0.1667,16.733,9.249,0.1592,0.1438,13.495,20.32
+1,retail_cosmetics,化妆品及卫生用品 [C1],Cosmetics & Sanitary [C1],34,7,4.417,0.654,0.577,0.504,False,0.8777,0.9722,True,0.6401,True,0.1874,0.1559,15.776,11.242,0.1486,0.1312,12.267,20.7
+1,retail_watches_jewellery,钟表及珠宝 [C1],Watches & Jewellery [C1],34,7,4.417,0.718,0.655,1.071,False,0.793,0.7941,True,0.1853,True,0.2233,0.182,17.919,7.609,0.1836,0.1621,15.177,17.8
+2,C2_mean,阵营2均值：本地刚需稳健型,C2 Mean: Local-Demand Resilient,34,7,4.417,0.566,0.47,1.262,False,0.8279,0.4262,True,0.8772,True,0.0626,0.0486,4.934,20.188,0.0572,0.0485,4.814,8.64
+2,food_cha_chaan_teng,茶餐厅及粥面店 [C2],"Cafe, Congee & Noodle [C2]",34,7,4.417,0.602,0.514,1.756,True,0.7507,0.8911,True,0.3181,True,0.0656,0.0522,5.229,24.538,0.0475,0.0381,3.762,27.55
+2,retail_pharmacy,药房 [C2],Pharmacy [C2],34,7,4.417,0.438,0.313,2.041,True,0.698,0.6115,True,0.3599,True,0.123,0.1001,10.144,29.825,0.0989,0.0835,8.14,19.55
+3,C3_mean,阵营3均值：结构承压型,C3 Mean: Structurally Pressured,34,7,4.417,0.818,0.778,1.131,False,0.8397,0.872,True,0.0556,True,0.0845,0.0665,6.838,6.261,0.0763,0.0629,6.39,9.72
+3,food_chinese,中式酒楼饭店 [C3],Chinese Restaurant [C3],34,7,4.417,0.793,0.747,1.172,False,0.0227,0.1002,True,0.3343,True,0.1232,0.0841,9.151,4.238,0.0788,0.0602,6.274,36.02
+3,retail_dept_store,百货 [C3],Department Store [C3],34,7,4.417,0.77,0.719,1.343,False,0.6342,0.8567,True,0.2226,True,0.1705,0.1089,12.33,5.151,0.1187,0.0915,9.65,30.37
+3,food_fast_food,快餐店 [C3],Fast-food Restaurant [C3],34,7,4.417,0.797,0.752,1.795,True,0.3575,0.1517,True,0.0118,False,0.0839,0.0594,6.242,1.314,0.05,0.0427,4.302,40.4
+4,retail_footwear,鞋类 [C4 极端子类],Footwear [C4 Extreme],34,7,4.417,0.791,0.745,1.262,False,0.9568,0.5875,True,0.4161,True,0.1508,0.1212,12.582,3.486,0.1395,0.1134,11.584,7.52

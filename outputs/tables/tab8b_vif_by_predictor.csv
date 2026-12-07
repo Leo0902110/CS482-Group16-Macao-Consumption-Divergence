@@ -1,0 +1,7 @@
+﻿feature,feature_cn,vif,flag_gt5,flag_gt10
+sameday_share_pct,不过夜旅客占比,4.406,False,False
+log_hotel_guests,酒店住客数 ln,1.536,False,False
+log_cb_vehicles,跨境汽车流量 ln,4.417,False,False
+is_cny_month,春节月哑变量,2.017,False,False
+is_golden_week,黄金周哑变量,1.178,False,False
+is_summer_peak,暑期哑变量,1.621,False,False
