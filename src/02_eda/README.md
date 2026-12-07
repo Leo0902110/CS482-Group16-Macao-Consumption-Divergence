@@ -22,32 +22,25 @@
 
 ```text
 src/02_eda/
-├── eda_config.py          # paths, sector labels, palette, CJK font and plot style
-├── eda_io.py              # load/validate panel_monthly.csv, derive YoY, YTD, macro drivers
+├── eda_config.py          # paths (wired to Module 1), sector labels, palette, CJK font and plot style
+├── eda_io.py              # load/adapt Module 1's epayment_panel_long.csv, derive YoY, YTD, macro drivers
 ├── eda_stats.py           # descriptive stats, cross-sectional dispersion, seasonality, Spearman tests
 ├── fig1_divergence.py     # Figure 1 + tab1 + tab2
 ├── fig2_correlation.py    # Figure 2 + tab3 + tab3b
 ├── fig3_seasonality.py    # Figure 3 (supplementary) + tab4
 ├── key_findings.py        # every number quoted in the text -> tab5_key_findings.csv
-├── run_all.py             # regenerate all figures and tables
-└── _bootstrap/            # temporary data bridge (delete once Module 1's panel lands)
-    ├── fetch_macro.py         # DSEC time-series API -> data/01_macro_monthly, 03_macro_quarterly
-    ├── parse_epay.py          # 22 monthly xlsx -> data/04_processed/epay_sector_monthly.csv
-    ├── build_panel.py         # index reconstruction + macro merge -> panel_monthly.csv
-    └── dsec_api.py            # DSEC API client
+└── run_all.py             # regenerate all figures and tables
 ```
 
 ```bash
 pip install -r requirements.txt
-python src/02_eda/_bootstrap/fetch_macro.py    # only if data/01_*, 03_* are missing
-python src/02_eda/_bootstrap/parse_epay.py     # only if data/04_processed is missing
-python src/02_eda/_bootstrap/build_panel.py
-python src/02_eda/run_all.py                   # regenerates every figure and table (~2 s)
+python src/01_data_prep/run_data_prep.py   # if data/04_processed/epayment_panel_long.csv is not yet generated
+python src/02_eda/run_all.py               # regenerates every figure and table (~2 s)
 ```
 
-> **Handover from Module 1.** `run_all.py` depends only on `data/04_processed/panel_monthly.csv`.
-> Once Module 1's cleaned panel is on `main`, run `run_all.py` directly and delete `_bootstrap/`.
-> If the two index definitions differ (see §4), Module 1's version wins: only `eda_io.load_panel()` needs touching.
+> **Integration with Module 1.** `eda_io.load_panel()` now reads Module 1's canonical
+> `data/04_processed/epayment_panel_long.csv` directly (filtering `is_aggregate == False` and
+> mapping `industry_code` to `F1–F6` / `R1–R9`). The temporary `_bootstrap/` directory has been removed.
 
 ---
 

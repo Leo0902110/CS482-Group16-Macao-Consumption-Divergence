@@ -119,12 +119,13 @@ def plot(panel: pd.DataFrame, desc: pd.DataFrame) -> str:
     fig.suptitle("Figure 1  Divergence of e-payment transaction values across 15 food and "
                  "retail sub-sectors in Macao (Jan 2025 – Oct 2026)",
                  x=0.06, y=0.966, ha="left", fontsize=13.2, fontweight="bold")
+    mean_gap = desc["recon_diff_pp"].abs().mean()
     fig.text(0.06, 0.038,
              "Source: DSEC, “Electronic Payment Transaction Statistics – Restaurants and Retail Trade”, "
-             "22 monthly releases (Jan 2025 – Oct 2026). The index (Jan 2025 = 100) is reconstructed from "
-             "the published MoM/YoY rates;\nits cumulative change deviates from the published value by "
-             "0.06 pp on average. 2024 levels, back-cast from YoY rates, are used only for the year-on-year "
-             "base and are not shown in panel (a).",
+             "22 monthly releases (Jan 2025 – Oct 2026), via Module 1 canonical panel (epayment_panel_long.csv). "
+             "The index (Jan 2025 = 100) is chain-linked from\npublished MoM/YoY rates (mean absolute YTD gap "
+             f"{mean_gap:.2f} pp vs. published cumulative rates). 2024 back-cast levels are used only for the "
+             "YoY base and are not shown in panel (a).",
              fontsize=7.4, color="#5b6672", ha="left")
 
     dest = os.path.join(OUT_FIG, "fig1_subsector_divergence.png")

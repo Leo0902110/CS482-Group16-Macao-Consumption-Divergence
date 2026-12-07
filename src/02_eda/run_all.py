@@ -4,7 +4,7 @@ Usage
     python src/02_eda/run_all.py
 
 Inputs
-    data/04_processed/panel_monthly.csv   (Module 1 output; see README.md)
+    data/04_processed/epayment_panel_long.csv   (Module 1 canonical output)
 
 Outputs
     outputs/figures/fig1_subsector_divergence.png
