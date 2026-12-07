@@ -1,0 +1,95 @@
+% =====================================================================
+%  CS482 Data Science — Group 16 Final Report (LaTeX master)
+%  Team 16 | Macao Consumption Divergence
+%  Format compliance (per course brief): A4, single column, 11pt,
+%  1.5 line spacing. Cover / References / Contribution / AI statement
+%  are NOT counted toward the 3-5 page body limit.
+%
+%  Build:   xelatex main.tex   (run twice)
+%  Author : Liu Fuzheng (1230025156) — Module 5 (layout & compliance)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[UTF8]{ctex}                 % 中文支持（Windows 字体自动检测）
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing                         % 1.5 倍行距
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+
+% 若某章节文件尚不存在则打印占位提示，保证文档始终可编译
+\newcommand{\inputsect}[2]{%
+  \IfFileExists{#1}{\input{#1}}{%
+    \section*{#2}
+    \textit{[本小节初稿尚未提交至 \texttt{report/drafts/}，待对应模块负责人补充。]}%
+    \par\medskip
+  }%
+}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Cover
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\zihao{2}\bfseries “旺丁”背后的消费分化\par}
+\vspace{0.35cm}
+{\zihao{2}\bfseries 澳门入境旅客结构与本地饮食零售电子支付微结构的实证研究\par}
+\vspace{1.0cm}
+{\zihao{4}\itshape Divergent Consumption Behind Rising Arrivals:\par}
+{\zihao{4}\itshape An Empirical Analysis of Visitor Structure and\par}
+{\zihao{4}\itshape Sub-Sector E-Payment Dynamics in Macao\par}
+\vspace{2.2cm}
+
+{\zihao{4}\bfseries 课程 Course：CS482 数据科学（2026 秋季学期）\par}
+\vspace{0.3cm}
+{\zihao{4}\bfseries 小组 Group：第 16 组（Group 16）\par}
+\vspace{1.4cm}
+
+{\zihao{4}\bfseries 小组成员与学号\par}
+\vspace{0.35cm}
+{\zihao{4}
+\begin{tabular}{c c c}
+\toprule
+姓名 Name & 学号 Student ID & 角色 Role \\
+\midrule
+陈功 Chen Gong & 1230036107 & 组长（团队负责人） \\
+易震名 Yi Zhenming & 108380 & 组员 \\
+成雅铮 Cheng Yazheng & 1230012989 & 组员 \\
+杨力宁 Yang Lining & 109766 & 组员 \\
+刘釜征 Liu Fuzheng & 1230025156 & 组员 \\
+\bottomrule
+\end{tabular}\par}
+
+\vfill
+{\zihao{4} 数据来源：澳门特别行政区政府统计暨普查局（DSEC）公开统计数据\par}
+{\zihao{4} （更新至 2026 年 10 月 / 2026 年第 3 季）\par}
+\vspace{0.6cm}
+{\zihao{4} 提交日期：2026 年 12 月 15 日\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------- Body
+% ==== 正文（计入 3--5 页限制）====
+
+\inputsect{sec1_sec2.tex}{1. Introduction \& Research Questions　/　2. Data Collection \& Preparation}
+\inputsect{sec3_1.tex}{3.1 Exploratory Data Analysis}
+\inputsect{sec3_2.tex}{3.2 Sub-Sector Time-Series Clustering}
+\inputsect{sec3_3.tex}{3.3 Driver Attribution Regression}
+\input{sec4_sec5.tex}
+
+% ---------------------------------------------------------------- Appendix
+\newpage
+\input{appendix.tex}
+
+\end{document}

@@ -1,0 +1,73 @@
+% Appendix — References / Individual Contribution Statement / AI Usage Statement
+% (These pages are NOT counted toward the 3-5 page body limit.)
+
+\section*{个人职责与贡献声明（Individual Contribution Statement）}
+
+本项目五名成员均承担「独立代码 + 独立正文章节」的可核验工作，团队按模块解耦、目录隔离协作。各成员具体职责与可核验交付物如下表。
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{1.5cm} p{1.7cm} p{3.2cm} p{6.6cm}}
+\toprule
+成员 & 学号 & 负责模块与目录 & 具体职责与贡献 \\
+\midrule
+陈功 & 1230036107 & 模块 1：统筹 + 数据工程 + 问题定义（\texttt{src/01\_data\_prep/}） & 统筹进度、审核 PR 与最终统稿提交；界定 RQ1--RQ3 与动机；编写 ETL 脚本批量解析 22 份电子支付 Excel、以 2025-01 = 100 链式重构 15 业态月度指数并对齐宏观表；撰写 Section 1--2 \\
+易震名 & 108380 & 模块 2：EDA 与核心可视化（\texttt{src/02\_eda/}） & 输出 15 业态与宏观指标描述统计；分析季节性、节假日效应与「旅客增长 vs 业态分化」剪刀差；绘制 2 张高信息密度核心图；撰写 Section 3.1 \\
+成雅铮 & 1230012989 & 模块 3：无监督学习（时间序列聚类）（\texttt{src/03\_clustering/}） & 对 15 业态标准化序列做时间序列聚类（层次聚类/K-Means，比较欧氏与相关性/DTW 距离）；以轮廓系数与树状图定簇数 $K$；提炼阵营画像；撰写 Section 3.2 \\
+杨力宁 & 109766 & 模块 4：统计建模与驱动归因（\texttt{src/04\_regression/}） & 对阵营代表业态构建对数 OLS 与 Ridge 回归；引入不过夜占比、酒店住客、跨境车流、CPI 与季节哑变量量化边际弹性与显著性；结合季度数据宏观交叉印证；撰写 Section 3.3 \\
+刘釜征 & 1230025156 & 模块 5：模型评估 + 落地闭环 + 合规排版（\texttt{src/05\_evaluation/}） & 独立复算并评估回归与聚类（VIF、残差正态性/Jarque--Bera、Durbin--Watson、Breusch--Pagan、TimeSeriesSplit 滚动 CV 的 RMSE/MAE/MAPE，OLS vs Ridge）；撰写 Section 4--5；整理封面、参考文献、贡献声明与 AI 声明，统筹 3--5 页单栏排版 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\small 说明：上述每位成员均能独立解释其负责的方法、代码与结论；对应源码与产出物均可于仓库 \texttt{src/0X\_*/}、\texttt{outputs/}、\texttt{report/drafts/} 核验并复现。
+
+\section*{AI 使用与验证声明（AI Usage \& Verification Statement）}
+
+本小组在使用人工智能（AI）工具时严格遵守课程学术诚信规定，具体说明如下。
+
+\textbf{一、使用的 AI 工具与用途}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{代码辅助与调试}：使用 AI 编程助手协助撰写、调试与优化 Python 分析脚本（数据清洗、聚类、回归、模型评估与绘图），以及排查运行报错。
+  \item \textbf{概念理解与方法选择}：使用 AI 辅助理解层次聚类、岭回归、Newey--West 稳健标准误、TimeSeriesSplit 交叉验证与 VIF/残差诊断等方法原理，帮助选择恰当方法与参数。
+  \item \textbf{语言润色}：使用 AI 对报告文字与图表标题进行中英文表达润色。
+\end{enumerate}
+
+\textbf{二、独立验证方式（关键）}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{代码运行验证}：所有分析脚本均由本人在本地 Python 环境（Python 3.13 + \texttt{requirements.txt}）独立运行，结果可一键复现。
+  \item \textbf{结果交叉核对}：模型评估模块（模块 5）\textbf{不直接引用上游结论，而是从清洗总表独立重建模型并逐项对拍}——OLS/Ridge 的 TimeSeriesSplit CV RMSE 与 Durbin--Watson 统计量在全部代表序列上与模块 4 结果\textbf{完全一致（差值 $=0$）}，VIF、轮廓系数等指标亦逐位吻合，证实无 AI 幻觉或捏造数值。
+  \item \textbf{数据与文献核实}：所有数据均来自 DSEC 官方公开数据库原件，全部参考文献均为真实可查来源，未使用任何未经核实的 AI 生成数据或文献。
+  \item \textbf{人工判读}：报告的结论、口径与不确定性讨论均由本人结合领域知识独立撰写与判断。
+\end{enumerate}
+
+\noindent\small 每位成员均对本组提交内容的准确性、完整性与原创性负责，并能够解释其负责部分的方法、代码与结论。
+
+\section*{参考文献（References）}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{dsec_epay} 澳门特别行政区政府统计暨普查局（DSEC）. 饮食业及零售业电子支付交易统计（2025 年 1 月--2026 年 10 月）. 澳门：DSEC. \url{https://www.dsec.gov.mo/}
+\bibitem{dsec_visitor} DSEC. 入境旅客、不过夜旅客及参团旅客月度统计（至 2026 年 10 月）. \url{https://www.dsec.gov.mo/}
+\bibitem{dsec_hotel} DSEC. 酒店业场所统计（入住率、住客数、平均留宿时间）月度统计（至 2026 年 10 月）. \url{https://www.dsec.gov.mo/}
+\bibitem{dsec_vehicle} DSEC. 跨境汽车流量月度统计（至 2026 年 10 月）. \url{https://www.dsec.gov.mo/}
+\bibitem{dsec_cpi} DSEC. 综合消费物价指数（CPI）月度统计. \url{https://www.dsec.gov.mo/}
+\bibitem{dsec_retail} DSEC. 零售业销售额及旅客人均消费季度统计（至 2026 年第 3 季）. \url{https://www.dsec.gov.mo/}
+\bibitem{ward1963} Ward, J. H. (1963). Hierarchical grouping to optimize an objective function. \textit{Journal of the American Statistical Association}, 58(301), 236--244.
+\bibitem{macqueen1967} MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. \textit{Proc. Fifth Berkeley Symposium on Mathematical Statistics and Probability}, 1, 281--297.
+\bibitem{rousseeuw1987} Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. \textit{Journal of Computational and Applied Mathematics}, 20, 53--65.
+\bibitem{davies1979} Davies, D. L., \& Bouldin, D. W. (1979). A cluster separation measure. \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence}, PAMI-1(2), 224--227.
+\bibitem{calinski1974} Caliński, T., \& Harabasz, J. (1974). A dendrite method for cluster analysis. \textit{Communications in Statistics}, 3(1), 1--27.
+\bibitem{hubert1985} Hubert, L., \& Arabie, P. (1985). Comparing partitions. \textit{Journal of Classification}, 2(1), 193--218.
+\bibitem{hoerl1970} Hoerl, A. E., \& Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. \textit{Technometrics}, 12(1), 55--67.
+\bibitem{newey1987} Newey, W. K., \& West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. \textit{Econometrica}, 55(3), 703--708.
+\bibitem{durbin1951} Durbin, J., \& Watson, G. S. (1951). Testing for serial correlation in least squares regression. II. \textit{Biometrika}, 38(1/2), 159--178.
+\bibitem{shapiro1965} Shapiro, S. S., \& Wilk, M. B. (1965). An analysis of variance test for normality (complete samples). \textit{Biometrika}, 52(3/4), 591--611.
+\bibitem{jarque1980} Jarque, C. M., \& Bera, A. K. (1980). Efficient tests for normality, homoscedasticity and serial independence of regression residuals. \textit{Economics Letters}, 6(3), 255--259.
+\bibitem{breusch1979} Breusch, T. S., \& Pagan, A. R. (1979). A simple test for heteroscedasticity and random coefficient variation. \textit{Econometrica}, 47(5), 1287--1294.
+\bibitem{sklearn} Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12, 2825--2830.
+\bibitem{statsmodels} Seabold, S., \& Perktold, J. (2010). statsmodels: Econometric and statistical modeling with Python. \textit{Proc. 9th Python in Science Conference}.
+\bibitem{numpy} Harris, C. R., et al. (2020). Array programming with NumPy. \textit{Nature}, 585, 357--362.
+\end{thebibliography}
