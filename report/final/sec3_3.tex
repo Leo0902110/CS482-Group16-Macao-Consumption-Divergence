@@ -1,0 +1,49 @@
+﻿% Section 3.3 — Module 4 (Yang Lining, 109766)
+% Condensed by Module 5 per the author's own trimming notes: Table keeps the
+% three camp means + four core trades; the OLS/Ridge pair is split (OLS-HAC
+% coefficients here, OLS-vs-Ridge CV in Section 4).
+% Source draft: report/drafts/sec3_3_regression.md
+
+\subsection*{3.3 驱动归因回归与宏观季度交叉印证}
+\textbf{模型设定。}以各业态及三大阵营均值序列的对数实际指数为因变量：
+\begin{equation*}
+\ln(\text{RealIndex}_{i,t})=\beta_0+\beta_1\text{Same}_{t}+\beta_2\ln(\text{Hotel}_{t})+\beta_3\ln(\text{CBV}_{t})+\gamma_1\text{CNY}_{t}+\gamma_2\text{GW}_{t}+\gamma_3\text{Summer}_{t}+\varepsilon_{i,t},
+\end{equation*}
+其中 $\beta_1\times100$ 近似表示不过夜占比每升 1 个百分点的消费变动百分比，$\beta_2$、$\beta_3$ 为酒店住客与“澳车北上”跨境车流的对数弹性；因变量已用 CPI 平减，故不重复放入 $\ln(\text{CPI})$。不过夜占比与对数跨境车流相关系数达 0.780、最大 VIF 为 4.42，且月度序列存在自相关，故采用\textbf{双模型对照}：主回归以 \textbf{OLS $+$ Newey--West HAC（\texttt{maxlags}$=$3）}稳健标准误推断，并以\textbf{标准化 Ridge}（5 折前向扩展 \texttt{TimeSeriesSplit} 在 $\alpha\in[10^{-2},10^{3}]$ 选优）抑制共线导致的系数方差膨胀，其样本外表现见 4.2 节。
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{三大阵营及核心代表业态驱动归因结果（OLS $+$ HAC，2024-01 至 2026-10，$n=34$）}
+\label{tab:reg}
+\begin{tabular}{l c c c c}
+\toprule
+目标序列（阵营） & 不过夜占比 $\hat\beta_1$ & 酒店住客弹性 $\hat\beta_2$ & 跨境车流弹性 $\hat\beta_3$ & OLS $R^2$ \\
+\midrule
+阵营 1 均值（旅客高弹性） & $+0.0463^{***}$ & $+1.546$ & $-0.468^{*}$ & 0.702 \\
+\quad 化妆品及卫生用品 & $+0.0331^{***}$ & $+1.400$ & $-0.039$ & 0.654 \\
+阵营 2 均值（本地刚需） & $+0.0071$ & $+0.644^{***}$ & $-0.020$ & 0.566 \\
+\quad 茶餐厅及粥面店 & $+0.0030$ & $+0.381^{***}$ & $+0.135$ & 0.602 \\
+阵营 3 均值（结构承压） & $+0.0133^{***}$ & $+1.527^{***}$ & $-0.427^{***}$ & 0.818 \\
+\quad 中式酒楼饭店 & $+0.0140^{**}$ & $+0.976^{***}$ & $-0.433^{**}$ & 0.793 \\
+\quad 百货 & $+0.0146^{*}$ & $+2.509^{***}$ & $-1.059^{***}$ & 0.770 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\raggedright\scriptsize 注：$^{*}p<0.10$，$^{**}p<0.05$，$^{***}p<0.01$。Ridge 系数（折算回原始尺度）与 OLS 符号一致、量级收敛约 40--70\%（阵营 3 的 $\hat\beta_3=-0.229$、百货 $-0.666$、中式酒楼 $-0.277$）。全部 15 业态见 \texttt{tab5\_all15\_elasticities.csv}，稳健性见 \texttt{tab6\_robustness\_checks.csv}。
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.62\linewidth]{../../outputs/figures/fig4_elasticity_forest.png}
+\caption{各业态对不过夜占比、酒店住客与跨境车流的弹性森林图（OLS $+$ HAC 95\% 置信区间）}
+\label{fig:forest}
+\end{figure}
+
+\textbf{三重分化机制。}表~\ref{tab:reg} 与图~\ref{fig:forest} 显示：（1）\textbf{“澳车北上”是承压阵营最显著的负向拖拽力}：跨境车流每增 1\%，阵营 3 实际消费显著下降 \textbf{0.427\%}（$p=0.0006$），百货（$-1.059\%$）、皮具（$-1.371\%$）与中式酒楼（$-0.433\%$，$p=0.036$）受损最深，与居民周末自驾北上消费的结构性替代吻合；本地刚需阵营几乎免疫（$-0.020\%$，$p=0.892$）。（2）\textbf{过夜酒店住客是承压业态的生命线}：酒店住客数对阵营 3 的弹性高达 \textbf{+1.527}（百货 +2.509、鞋类 +2.183、中式酒楼 +0.976），而阵营 2 仅 \textbf{+0.644}（茶餐厅 +0.381），验证了“本地刚需稳健型”的命名。（3）\textbf{不过夜客群的溢出高度选择性}：不过夜占比每升 1 个百分点，阵营 1 显著上升 \textbf{4.63\%}（化妆品 +3.31\%、钟表珠宝 +5.91\%），阵营 2 不敏感（$p=0.230$）。
+
+\textbf{稳健性与宏观印证。}仅用 2025--2026 官方窗口（$n=22$，最大 VIF 降至 2.10）重跑，中式酒楼（$-0.734$，$p=0.0025$）与百货（$-1.131$，$p=0.0008$）的负弹性、化妆品对不过夜占比的正弹性（$+0.0419$）依然高度显著；加入 $\ln(\text{CPI})$ 或控制居民外游总数，核心格局亦不变。将 2024-Q1 至 2026-Q3（$n=11$）的月度指数按季均值与官方季度指标对齐后可见：零售业电子支付季度指数与季度零售业销售额 $r=\textbf{0.949}$（$p<0.0001$），说明微结构数据可靠锚定传统大盘且频率更高、颗粒更细，可作月度景气先行指标；留宿旅客人均消费（3,662--4,113 澳门元）始终为不过夜旅客（569--1,025 澳门元）的 \textbf{4.0--7.2 倍}，解释了依赖留宿深消费的百货（$r=0.663$）与阵营 3（$r=0.748$）难以随总人次同步回暖。
+
+\noindent\textbf{对 RQ2/RQ3 的回答与边界。}两组驱动的影响存在高度显著的结构性差异：便携高值零售（C1）承接短途红利，社区刚需（C2）保持稳健，传统酒楼与百货（C3）则同时承受留宿客群增速偏慢与本地外流的双重挤压。三点边界：月度样本仅 34 期且部分序列（化妆品 DW$=$0.50）存在残差正自相关，故以 HAC 与 Ridge 为主，结论应解读为\textbf{条件边际关联而非严格因果识别}；2024 年指数系同比回推，但官方窗口检验已确认核心结论不依赖回推段；电子支付不含现金交易。

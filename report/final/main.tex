@@ -22,17 +22,27 @@
 \usepackage{caption}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 
-\captionsetup{font=small,labelfont=bf}
+\captionsetup{font=footnotesize,labelfont=bf,labelsep=quad}
 \setlength{\tabcolsep}{3.2pt}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.05}
 
-% 若某章节文件尚不存在则打印占位提示，保证文档始终可编译
+% 紧凑排版：压缩标题与浮动体周围的垂直空白（不影响 11pt / 1.5 倍行距要求）
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt plus 1pt minus 1pt}{2pt}
+\setlength{\intextsep}{3pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% 所有章节文件均已装配；保留占位宏仅作编译兜底
 \newcommand{\inputsect}[2]{%
   \IfFileExists{#1}{\input{#1}}{%
     \section*{#2}
-    \textit{[本小节初稿尚未提交至 \texttt{report/drafts/}，待对应模块负责人补充。]}%
+    \textit{[本小节文件缺失。]}%
     \par\medskip
   }%
 }
@@ -45,7 +55,8 @@
 \vspace*{1.2cm}
 {\zihao{2}\bfseries “旺丁”背后的消费分化\par}
 \vspace{0.35cm}
-{\zihao{2}\bfseries 澳门入境旅客结构与本地饮食零售电子支付微结构的实证研究\par}
+{\zihao{2}\bfseries 澳门入境旅客结构与本地饮食零售\par}
+{\zihao{2}\bfseries 电子支付微结构的实证研究\par}
 \vspace{1.0cm}
 {\zihao{4}\itshape Divergent Consumption Behind Rising Arrivals:\par}
 {\zihao{4}\itshape An Empirical Analysis of Visitor Structure and\par}

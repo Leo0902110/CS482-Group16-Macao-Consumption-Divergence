@@ -1,0 +1,30 @@
+% Section 3.2 — Module 3 (Cheng Yazheng, 1230012989)
+% Condensed by Module 5 per the author's own trimming notes (volatility column
+% dropped; DTW/K-Means folded into one robustness sentence; trajectory figure
+% dropped to protect the page budget — the camp profiles are carried by Table 2).
+% Source draft: report/drafts/sec3_2_clustering.md
+
+\subsection*{3.2 业态时间序列聚类：两大阵营与一个极端子类}
+\textbf{方法与簇数选择。}以 15 个细分业态的 CPI 平减实际指数（2025-01 $=100$，$n=34$，两行业总计不参与聚类）取对数后，用欧氏距离度量轨迹差异并做 Ward 层次聚类，对 $K=2\sim6$ 逐一计算轮廓系数。取对数水平而非增长率，是因为 RQ1 关注消费水平是否持续分化而非涨跌节奏是否同步——增长率相关性距离聚类在 $K=4$ 时与主方案 ARI 仅 0.265，会把涨幅相反的业态并为一簇。
+
+\textbf{两层分类结构。}轮廓系数在 $K=2$ 时最高（\textbf{0.397}，7 对 8 的涨跌主分界），$K=3$、$K=4$ 为 0.333、0.320（7/5/2/1）。据此采用两层结构：$K=2$ 回答“是否分化”，$K=4$ 回答“增长大类内部能否再分”（表~\ref{tab:cluster}）。增长大类内部，化妆品与钟表珠宝涨幅最高但月度波动率亦最高（19.3\%），命名为\textbf{“旅客高弹性增长型”}；其余 5 个业态涨幅温和而平稳（平均 +8.9\%、波动率 9.5\%，含茶餐厅 +5.3\%、药房 +9.0\%），命名为\textbf{“本地刚需稳健型”}。承压大类 7 个业态平均实际指数下降 \textbf{19.3\%}，以中式酒楼（$-$25.9\%）、百货（$-$25.7\%）、皮具（$-$25.2\%）、西式餐厅（$-$21.3\%）跌幅最深；鞋类累计 $-$30.8\%、波动率 26.3\%，与承压组同向但更极端，作为\textbf{“深度收缩”极端子类}单独说明。
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{两层聚类结果与阵营画像（对数实际指数，Ward 层次聚类）}
+\label{tab:cluster}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{7.3cm} c}
+\toprule
+大类 & 细分阵营 / 子类 & 业态 & 平均累计实际变化 \\
+\midrule
+增长大类（7 个） & 旅客高弹性增长型 & 化妆品及卫生用品、钟表及珠宝 & \textbf{+30.0\%} \\
+ & 本地刚需稳健型 & 零售其他、药房、茶餐厅及粥面店、饮食其他、日韩餐厅 & +8.9\% \\
+承压大类（8 个） & 结构承压型 & 中式酒楼饭店、百货、皮具、西式餐厅、超级市场、成人服装、快餐店 & $-$19.3\% \\
+ & 深度收缩（极端子类） & 鞋类 & $-$30.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{稳健性与 RQ1 回答。}仅用 2025-01 至 2026-10 官方窗口重跑，$K=4$ 归属与全样本完全一致（ARI $=1.000$，轮廓系数 0.354）；K-Means 在 $K=2\sim6$ 均与 Ward 同划分（ARI $=1.000$）。两点边界：“旅客高弹性”与“本地刚需”是聚类后的解释性命名，因果含义尚待 3.3 节验证；$K=4$ 轮廓系数 0.320 仅属中等，本文依研究目的选取两层结构并在此披露。综上，RQ1 得到支持：15 个业态并未随入境增长同步受益，而是分化为增长与承压两大阵营，增长阵营内部又区分出高波动旅客弹性业态与低波动本地刚需业态。

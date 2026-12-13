@@ -1,4 +1,4 @@
-% Appendix — References / Individual Contribution Statement / AI Usage Statement
+﻿% Appendix — References / Individual Contribution Statement / AI Usage Statement
 % (These pages are NOT counted toward the 3-5 page body limit.)
 
 \section*{个人职责与贡献声明（Individual Contribution Statement）}
@@ -9,15 +9,15 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{1.5cm} p{1.7cm} p{3.2cm} p{6.6cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{6.4cm}}
 \toprule
 成员 & 学号 & 负责模块与目录 & 具体职责与贡献 \\
 \midrule
-陈功 & 1230036107 & 模块 1：统筹 + 数据工程 + 问题定义（\texttt{src/01\_data\_prep/}） & 统筹进度、审核 PR 与最终统稿提交；界定 RQ1--RQ3 与动机；编写 ETL 脚本批量解析 22 份电子支付 Excel、以 2025-01 = 100 链式重构 15 业态月度指数并对齐宏观表；撰写 Section 1--2 \\
-易震名 & 108380 & 模块 2：EDA 与核心可视化（\texttt{src/02\_eda/}） & 输出 15 业态与宏观指标描述统计；分析季节性、节假日效应与「旅客增长 vs 业态分化」剪刀差；绘制 2 张高信息密度核心图；撰写 Section 3.1 \\
-成雅铮 & 1230012989 & 模块 3：无监督学习（时间序列聚类）（\texttt{src/03\_clustering/}） & 对 15 业态标准化序列做时间序列聚类（层次聚类/K-Means，比较欧氏与相关性/DTW 距离）；以轮廓系数与树状图定簇数 $K$；提炼阵营画像；撰写 Section 3.2 \\
-杨力宁 & 109766 & 模块 4：统计建模与驱动归因（\texttt{src/04\_regression/}） & 对阵营代表业态构建对数 OLS 与 Ridge 回归；引入不过夜占比、酒店住客、跨境车流、CPI 与季节哑变量量化边际弹性与显著性；结合季度数据宏观交叉印证；撰写 Section 3.3 \\
-刘釜征 & 1230025156 & 模块 5：模型评估 + 落地闭环 + 合规排版（\texttt{src/05\_evaluation/}） & 独立复算并评估回归与聚类（VIF、残差正态性/Jarque--Bera、Durbin--Watson、Breusch--Pagan、TimeSeriesSplit 滚动 CV 的 RMSE/MAE/MAPE，OLS vs Ridge）；撰写 Section 4--5；整理封面、参考文献、贡献声明与 AI 声明，统筹 3--5 页单栏排版 \\
+陈功 & 1230036107 & 模块 1：统筹 + 数据工程 + 问题定义 & 统筹进度、审核 PR 与最终统稿提交；界定 RQ1--RQ3 与动机；编写 ETL 脚本批量解析 22 份电子支付 Excel、以 2025-01 = 100 链式重构 15 业态月度指数并对齐宏观表；撰写 Section 1--2 \\
+易震名 & 108380 & 模块 2：EDA 与核心可视化 & 输出 15 业态与宏观指标描述统计；分析季节性、节假日效应与「旅客增长 vs 业态分化」剪刀差；绘制 2 张高信息密度核心图；撰写 Section 3.1 \\
+成雅铮 & 1230012989 & 模块 3：无监督学习（时间序列聚类） & 对 15 业态标准化序列做时间序列聚类（层次聚类/K-Means，比较欧氏与相关性/DTW 距离）；以轮廓系数与树状图定簇数 $K$；提炼阵营画像；撰写 Section 3.2 \\
+杨力宁 & 109766 & 模块 4：统计建模与驱动归因 & 对阵营代表业态构建对数 OLS 与 Ridge 回归；引入不过夜占比、酒店住客、跨境车流、CPI 与季节哑变量量化边际弹性与显著性；结合季度数据宏观交叉印证；撰写 Section 3.3 \\
+刘釜征 & 1230025156 & 模块 5：模型评估 + 落地闭环 + 合规排版 & 独立复算并评估回归与聚类（VIF、残差正态性/Jarque--Bera、Durbin--Watson、Breusch--Pagan、TimeSeriesSplit 滚动 CV 的 RMSE/MAE/MAPE，OLS vs Ridge）；撰写 Section 4--5；整理封面、参考文献、贡献声明与 AI 声明，统筹 3--5 页单栏排版 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -45,7 +45,7 @@
 
 \noindent\small 每位成员均对本组提交内容的准确性、完整性与原创性负责，并能够解释其负责部分的方法、代码与结论。
 
-\section*{参考文献（References）}
+\renewcommand{\refname}{参考文献（References）}
 
 \begin{thebibliography}{99}
 \small

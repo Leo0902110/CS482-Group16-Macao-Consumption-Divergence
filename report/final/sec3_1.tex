@@ -1,0 +1,20 @@
+﻿% Section 3.1 — Module 2 (Yi Zhenming, 108380)
+% Rendered in Chinese and condensed by Module 5; correlation heatmap dropped
+% to protect the page budget (the rho values are quoted inline).
+% Source draft: report/drafts/sec3_1_eda.md  (sample: 2025-01 -- 2026-10)
+
+\section*{3. 探索、建模与评估}
+
+\subsection*{3.1 探索性数据分析：分化幅度与两条传导渠道}
+\textbf{更多人次，但不是同一批人次。}2026 年 1--10 月入境旅客 3,600 万人次（+8.6\%），增量几乎全部来自不过夜旅客（\textbf{+14.5\%}）：留宿旅客基本持平（+0.3\%），参团旅客 \textbf{$-$11.9\%}、酒店住客 $-$0.8\%，过夜旅客占比由 41.7\% 降至 \textbf{38.5\%}。就构成而言，“旺丁”更接近“旺不过夜”。
+
+\textbf{业态分化远大于总量变动。}15 个业态 2026 年累计变动率从 \textbf{$-$5.6\%}（百货）到 \textbf{+36.3\%}（化妆品），极差 \textbf{41.9 个百分点}、横截面标准差 12.3 个百分点，\textbf{11/15} 业态增速低于入境人次增速（图~\ref{fig:divergence}b）；分化还在扩大，月度横截面标准差由 2025 年的 9.0 升至 2026 年的 \textbf{14.6 个百分点}（图~\ref{fig:divergence}a）。一端是高值可选消费（化妆品、钟表珠宝、成人服装），另一端是刚需与传统业态（超级市场、药房、中式酒楼、百货）。
+
+\textbf{两条传导渠道并存。}中式酒楼（$\rho=0.74$）与快餐店（0.61）与入境人次同向波动，属“客流敏感型”；高值零售与跨境车流负相关（钟表 $-$0.78、化妆品 $-$0.75）、与 CPI 正相关（0.85），百货则跟随酒店住客（0.82），属“价格与外流敏感型”。季节性显著（10 月环比 \textbf{+19.5\%}、9 月 \textbf{$-$15.3\%}，Kruskal--Wallis $p<0.001$），但春节错月使 1--3 月日历效应两年间反向——这是 3.3 采用农历对齐哑变量而非月份哑变量的依据。
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.84\linewidth]{../../outputs/figures/fig1_subsector_divergence.png}
+\caption{15 个细分业态的累计变动率分化：(a) 月度横截面离散度持续扩大；(b) 2026 年各业态累计实际变动与入境人次增速对比}
+\label{fig:divergence}
+\end{figure}

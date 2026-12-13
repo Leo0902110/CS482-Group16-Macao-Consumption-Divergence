@@ -1,0 +1,35 @@
+% Section 1 & 2 — Module 1 (Chen Gong, 1230036107)
+% Condensed to the 3-5 page body budget by Module 5 (Liu Fuzheng).
+% Source draft: report/drafts/sec1_sec2_intro_data.md
+
+\section*{1. 引言与研究问题（Introduction \& Research Questions）}
+
+2025--2026 年澳门旅游业呈现强劲的“旺丁”态势：2026 年 1--10 月累计入境旅客 \textbf{3,600.5 万人次}（+8.63\%），但 15 个细分业态的电子支付累计变动率极差高达 \textbf{41.9 个百分点}——化妆品及卫生用品（\textbf{+36.3\%}）与钟表及珠宝（\textbf{+34.7\%}）领涨，中式酒楼（\textbf{$-$2.6\%}）与百货（\textbf{$-$5.6\%}）却负增长。两股力量同时重塑格局：其一，\textbf{旅客结构短途化}——不过夜旅客 +14.53\%、占比升至 \textbf{61.65\%}，而人均消费更高的留宿旅客仅 +0.33\%；其二，\textbf{本地消费跨境分流}——跨境汽车流量达 \textbf{1,003.8 万车次}（+9.38\%），“澳车北上”对传统餐饮与百货形成持续替代。既有讨论多停留在“总人次 vs.\ 入住率”的宏观层面，难以解释同一旺季下业态冷暖悬殊的微结构成因。
+
+\textbf{核心研究问题}：\textbf{RQ1（分化测度与阵营识别）}15 个业态呈现怎样的结构性分化，能否通过时间序列聚类客观划分为“旅客高弹性型”“本地刚需稳健型”与“结构承压型”？\textbf{RQ2（驱动归因）}不过夜旅客占比与跨境汽车流量对各阵营业态的边际影响是否存在统计显著差异？\textbf{RQ3（微观—宏观交叉验证）}月度电子支付微结构与季度宏观指标是否一致，能否构建可滚动更新的景气监测框架？结论服务于\textbf{本地中小商户}与\textbf{政策制定者}。
+
+% ---------------------------------------------------------------------------
+\section*{2. 数据收集与准备（Data Collection \& Preparation）}
+
+全部原始数据采集自\textbf{澳门统计暨普查局（DSEC）}公开数据库，按只读原则归档 \textbf{38 份}官方文件，覆盖电子支付微结构、月度宏观驱动与季度宏观对照三层数据源（表~\ref{tab:data}）；模块 1 的 ETL 脚本 \texttt{src/01\_data\_prep/} 产出全流程唯一标准数据源。
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{DSEC 官方原始数据与清洗后标准总表对应关系}
+\label{tab:data}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{6.3cm} >{\raggedright\arraybackslash}p{4.0cm}}
+\toprule
+数据层级 & 原始目录 / 文件数 & 核心覆盖指标 & 清洗后标准总表 \\
+\midrule
+微观电子支付（因变量） & \texttt{02\_e\_payment\_raw/}（22 份 \texttt{.xlsx}） & 饮食业 6 细分、零售业 9 细分及两行业总计的累计变动\%、YoY\%、MoM\%（2025-01 至 2026-10，YoY 回推 2024） & \texttt{epayment\_panel\_long.csv}（578$\times$43）；\texttt{epayment\_*\_index\_wide.csv}（34$\times$17） \\
+月度宏观驱动（自变量） & \texttt{01\_macro\_monthly/}（10 份 \texttt{.csv}） & 入境/不过夜/参团旅客、酒店入住率与住客、平均留宿、跨境汽车流量、居民外游、综合 CPI（对齐 2024-01 至 2026-10） & \texttt{macro\_monthly\_master.csv}（94$\times$30） \\
+季度宏观对照 & \texttt{03\_macro\_quarterly/}（6 份 \texttt{.csv}） & 零售业销售额、旅客人均（总/购物/留宿/不过夜）消费、幸运博彩毛收入（至 2026-Q3） & \texttt{macro\_quarterly\_master.csv}（31$\times$11） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+原始报表只公布变动率，且存在表头偏移与 \texttt{0\#}、\texttt{..} 等专用缺失符号，清洗重点解决四个问题：（i）\textbf{异构 Excel 动态解析}——按表头关键词定位列索引，规范近零符号、将无效占位符转为 \texttt{NaN}，并区分饮食业与零售业同名的“其他”类目；（ii）\textbf{链式指数重构与 2024 回推}——以 2025-01 $=100$ 为基期，用月度环比累乘重构名义指数（$I_{i,t}=I_{i,t-1}(1+\text{MoM}_{i,t}/100)$），再用 2025 年官方同比反推 2024 同期基数（$I_{i,t-12}=I_{i,t}/(1+\text{YoY}_{i,t}/100)$），将面板由 22 个月扩展至 \textbf{34 个月}；（iii）\textbf{价格平减与结构特征}——以 2025-01 CPI 为 100 构造平减因子得到实际指数及其对数形式，并构造\textbf{农历对齐}的春节月、黄金周与暑期哑变量以解决公历月份与春节错位；（iv）\textbf{完整性核验}——最终长面板覆盖 34 月 $\times$ 17 序列，全部业态名义/实际指数\textbf{无缺失值}。
+
+\textbf{重构精度与数据边界}：以 2026 年 1--10 月官方 YoY 与链式指数反算同比逐月对拍（17 序列 $\times$ 10 月 $=$ \textbf{170 个检验点}），全样本\textbf{中位绝对误差 0.56 个百分点}，\textbf{65.9\%} 的检验点误差 $\le 1.0$ 个百分点（77.6\% $\le 2.0$）。两项边界如实披露：官方环比仅保留一位小数，西式餐厅与皮具在春节错月期间误差偏大，故 3.1 节一律直接引用官方累计变动率，3.2--3.3 节另设“剔除 2024 回推段”的稳健性检验；电子支付不含现金交易，解读老牌社区商户时需审慎。
