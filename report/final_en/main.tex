@@ -1,0 +1,110 @@
+% =====================================================================
+%  CS482 Data Science — Group 16 Final Report (English Version)
+%  Format compliance: A4, single column, 11pt, 1.5 line spacing.
+%  Cover / References / Contribution / AI statement are excluded from
+%  the 3-5 page body limit.
+%
+%  Build:   xelatex main.tex (run twice)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+  \setmainfont{Times New Roman.ttf}[Path=/System/Library/Fonts/Supplemental/,
+    BoldFont=Times New Roman Bold.ttf,ItalicFont=Times New Roman Italic.ttf,
+    BoldItalicFont=Times New Roman Bold Italic.ttf]
+  \setmonofont{Courier New.ttf}[Path=/System/Library/Fonts/Supplemental/,
+    BoldFont=Courier New Bold.ttf,ItalicFont=Courier New Italic.ttf]
+}{\setmainfont{TeX Gyre Termes}\setmonofont{TeX Gyre Cursor}}
+
+\usepackage{tabularx}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=footnotesize,labelfont=bf,labelsep=period}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.05}
+
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt plus 1pt minus 1pt}{2pt}
+\setlength{\intextsep}{3pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+
+\newcommand{\inputsect}[2]{%
+  \IfFileExists{#1}{\input{#1}}{%
+    \section*{#2}
+    \textit{[Section file missing.]}%
+    \par\medskip
+  }%
+}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Cover
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\LARGE\bfseries Divergent Consumption Behind Rising Arrivals:\par}
+\vspace{0.35cm}
+{\LARGE\bfseries An Empirical Analysis of Visitor Structure and\par}
+\vspace{0.2cm}
+{\LARGE\bfseries Sub-Sector E-Payment Dynamics in Macao\par}
+\vspace{2.2cm}
+
+{\large\bfseries Course: CS482 Data Science, Fall 2026\par}
+\vspace{0.35cm}
+{\large\bfseries Group 16\par}
+\vspace{1.6cm}
+
+{\large\bfseries Group Members and Student IDs\par}
+\vspace{0.4cm}
+{\large
+\begin{tabular}{l c l}
+\toprule
+Name & Student ID & Role \\
+\midrule
+Chen Gong & 1230036107 & Team Leader \\
+Yi Zhenming & 1230025072 & Member \\
+Cheng Yazheng & 1230012989 & Member \\
+Yang Lining & 1230036049 & Member \\
+Liu Fuzheng & 1230025156 & Member \\
+\bottomrule
+\end{tabular}\par}
+
+\vfill
+{\large Data Source: Statistics and Census Service of the Macao SAR Government (DSEC)\par}
+{\large Sample Coverage: Through October 2026 and 2026 Q3\par}
+\vspace{0.35cm}
+{\normalsize Project Repository:\par}
+\vspace{0.1cm}
+{\small\url{https://github.com/Leo0902110/CS482-Group16-Macao-Consumption-Divergence}\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------- Body
+% ==== Body (3--5 pages limit) ====
+
+\inputsect{sec1_sec2.tex}{1. Introduction and Research Questions / 2. Data Collection and Preparation}
+\inputsect{sec3_1.tex}{3.1 Exploratory Data Analysis}
+\inputsect{sec3_2.tex}{3.2 Sub-Sector Time-Series Clustering}
+\inputsect{sec3_3.tex}{3.3 Driver Attribution Regression}
+\input{sec4_sec5.tex}
+
+% ---------------------------------------------------------------- Appendix
+\clearpage
+\input{appendix.tex}
+
+\end{document}

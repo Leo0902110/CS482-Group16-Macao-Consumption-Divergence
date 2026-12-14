@@ -1,0 +1,26 @@
+% Section 3.2 — Module 3 (Cheng Yazheng, 1230012989)
+
+\subsection*{3.2 Sub-Sector Time-Series Clustering: Macro-Groups and Camps}
+\textbf{Method and cluster selection.} We apply Euclidean-distance Ward hierarchical clustering \cite{ward1963} across $K=2\sim6$ to the log CPI-deflated real indices, Jan 2025 $=100$, of all 15 sub-sectors over $n=34$ months, excluding sector totals. Log-levels capture sustained divergence in consumption levels; correlation distance on growth rates achieves an ARI of only 0.265 at $K=4$ and conflates opposite trends.
+
+\textbf{Two-tier classification.} Silhouette scores \cite{rousseeuw1987} peak at $K=2$ with \textbf{0.397}, separating 7 growth from 8 pressured sectors, and reach 0.333 at $K=3$ and 0.320 at $K=4$, with group sizes 7/7/1 and 7/5/2/1 respectively. We adopt a two-tier taxonomy in Table~\ref{tab:cluster}: $K=2$ defines the macro divide, while $K=4$ separates sub-camps. Within Growth, cosmetics and watches/jewellery exhibit the largest gains and 19.3\% volatility, termed \textbf{Tourism-Elastic Growth}; five steady sectors averaging +8.9\% with 9.5\% volatility form \textbf{Local-Demand Resilient}. Under Pressured, seven \textbf{Structurally Pressured} sectors fell \textbf{19.3\%} on average, led by Chinese restaurants at $-$25.9\% and department stores at $-$25.7\%, while footwear fell 30.8\% with 26.3\% volatility as a \textbf{Deep Contraction} extreme sub-cluster.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Ward clusters and mean real index change from January 2025 to October 2026}
+\label{tab:cluster}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{6.9cm} c}
+\toprule
+Macro Group & Sub-Camp / Cluster & Sub-Sectors & Mean change \\
+\midrule
+Growth, 7 sectors & Tourism-Elastic Growth & Cosmetics \& Sanitary Articles, Watches \& Jewellery & \textbf{+30.0\%} \\
+ & Local-Demand Resilient & Retail Others, Pharmacy, Local Cafe/Congee, Food Others, Japanese/Korean & +8.9\% \\
+Pressured, 8 sectors & Structurally Pressured & Chinese Restaurant, Department Store, Leather Goods, Western Restaurant, Supermarket, Adults' Clothing, Fast-food & $-$19.3\% \\
+ & Deep Contraction, extreme & Footwear & $-$30.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Robustness and RQ1.} Re-running on Jan 2025--Oct 2026 yields identical $K=4$ assignments, $\text{ARI}=1.000$ and silhouette 0.354; K-Means matches Ward across $K=2\sim6$, $\text{ARI}=1.000$. These labels describe trajectories. Customer origin cannot be inferred from cluster membership. RQ1 is confirmed: sub-sectors split sharply into growth and pressured camps.

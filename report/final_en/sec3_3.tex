@@ -1,0 +1,44 @@
+% Section 3.3 — Module 4 (Yang Lining, 1230036049)
+
+\subsection*{3.3 Visitor mix, traffic and real e-payment indices}
+\textbf{Specification.} For each sub-sector and camp mean, we estimate:
+\begin{equation*}
+\begin{aligned}\ln(I^{\rm real}_{i,t})={}&\beta_0+\beta_1\text{Same}_{t}+\beta_2\ln(\text{Hotel}_{t})+\beta_3\ln(\text{CBV}_{t})\\ &+\gamma_1\text{CNY}_{t}+\gamma_2\text{GW}_{t}+\gamma_3\text{Summer}_{t}+\varepsilon_{i,t},\end{aligned}
+\end{equation*}
+Here Same is the same-day share in percentage points, Hotel counts hotel guests and CBV counts vehicle crossings. Indicators cover Lunar New Year, Golden Week (May/October) and summer (July/August). The coefficient $\beta_1\times100$ approximates the percent change per +1~pp same-day share, and $\beta_2,\beta_3$ are elasticities to hotel guests and cross-border vehicles; $\ln(\text{CPI})$ is omitted after price deflation. Given 0.780 correlation between same-day share and log vehicles, max VIF 4.42, and serial correlation, we pair \textbf{OLS $+$ Newey--West HAC} inference \cite{newey1987}, max lag 3, with \textbf{standardized Ridge} \cite{hoerl1970} tuned via 5-fold expanding \texttt{TimeSeriesSplit} over $[10^{-2},10^{3}]$.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Conditional associations for groups and selected sub-sectors, OLS $+$ HAC, $n=34$}
+\label{tab:reg}
+\begin{tabular}{l c c c c}
+\toprule
+Target Series & Same-Day Share $\hat\beta_1$ & Hotel Guests $\hat\beta_2$ & Vehicles $\hat\beta_3$ & OLS $R^2$ \\
+\midrule
+C1: tourism-elastic & $+0.0463^{***}$ & $+1.546$ & $-0.468^{*}$ & 0.702 \\
+\quad Cosmetics \& Sanitary & $+0.0331^{***}$ & $+1.400$ & $-0.039$ & 0.654 \\
+C2: local demand & $+0.0071$ & $+0.644^{***}$ & $-0.020$ & 0.566 \\
+\quad Local Cafe, Congee \& Noodle & $+0.0030$ & $+0.381^{***}$ & $+0.135$ & 0.602 \\
+C3: pressured & $+0.0133^{***}$ & $+1.527^{***}$ & $-0.427^{***}$ & 0.818 \\
+\quad Chinese Restaurant & $+0.0140^{**}$ & $+0.976^{***}$ & $-0.433^{**}$ & 0.793 \\
+\quad Department Store & $+0.0146^{*}$ & $+2.509^{***}$ & $-1.059^{***}$ & 0.770 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\raggedright\scriptsize Note: $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$; sample Jan 2024--Oct 2026. Ridge vehicle coefficients remain negative for Camp~3 $\hat\beta_3=-0.229$, department stores $-0.666$, Chinese restaurants $-0.277$. They turn positive for C1 (+0.0315), cosmetics (+0.214) and C2 (+0.046). Full tables: \texttt{tab5\_all15\_elasticities.csv}, \texttt{tab6\_robustness\_checks.csv}.
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{../../outputs/figures/fig4_report.pdf}
+\caption{Elasticity forest plot across sub-sectors and camps with OLS $+$ HAC 95\% confidence intervals}
+\label{fig:forest}
+\end{figure}
+
+
+\textbf{Group contrasts.} Holding the other predictors fixed, a one-point higher same-day share corresponds to a 4.74\% higher C1 index ($e^{0.0463}-1$). A 1\% increase in vehicle crossings corresponds to a 0.427\% lower C3 index ($p=0.0006$). Regressing differences in log group indices on the same predictors with HAC errors gives a C1-minus-C2 same-day coefficient of 0.0393 and a C3-minus-C2 hotel elasticity difference of 0.883 (both $p<0.01$). The vehicle elasticity difference is $-0.408$ ($p=0.067$), short of the 5\% threshold.
+
+\textbf{Window sensitivity.} Excluding the 2024 backcast leaves 22 months. Vehicle elasticities remain negative for Chinese restaurants ($-0.734$, $p=0.0025$) and department stores ($-1.131$, $p=0.0008$). C3 weakens to $-0.355$ ($p=0.1283$), while C1 and cosmetics change sign (+0.759 and +1.274). The two sector-level negative associations persist under alternative CPI and outbound-travel controls.
