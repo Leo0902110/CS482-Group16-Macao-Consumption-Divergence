@@ -1,0 +1,33 @@
+% Section 1 & 2 — Module 1 (Chen Gong, 1230036107)
+
+\section*{1. Introduction and Research Questions}
+
+During January--October 2026, Macao's inbound tourism grew 8.63\% year on year to \textbf{36.005 million} arrivals, yet cumulative e-payment changes across 15 food and retail sub-sectors diverged by \textbf{41.9~pp}: cosmetics and sanitary articles rose \textbf{36.3\%} and watches/jewellery \textbf{34.7\%}, whereas Chinese restaurants fell \textbf{2.6\%} and department stores declined \textbf{5.6\%}. The visitor mix also changed \cite{dsec_epay,dsec_visitor}: same-day arrivals surged 14.53\% to \textbf{61.65\%} of total traffic while higher-spending overnight arrivals rose just 0.33\%; meanwhile, cross-border vehicle traffic reached \textbf{10.038 million} crossings, up 9.38\% \cite{dsec_vehicle}. The traffic count does not identify who crossed or where they spent money. Aggregate arrival and occupancy metrics miss this sub-sector divergence.
+
+We investigate three questions: \textbf{RQ1} tests whether time-series clustering partitions the 15 sub-sectors into tourism-elastic, local-demand resilient, and structurally pressured camps; \textbf{RQ2} asks how the conditional associations with same-day share, hotel guests and vehicle traffic vary across groups; and \textbf{RQ3} asks whether monthly e-payment indices track quarterly spending benchmarks. Results inform \textbf{local SMEs} and \textbf{policy makers}.
+
+% ---------------------------------------------------------------------------
+\section*{2. Data Collection and Preparation}
+
+All data come from official \textbf{Statistics and Census Service of Macao (DSEC)} releases \cite{dsec_epay,dsec_visitor,dsec_hotel,dsec_vehicle,dsec_cpi,dsec_retail}, archived as \textbf{38} read-only files across three tiers in Table~\ref{tab:data}. Module~1 scripts in \texttt{src/01\_data\_prep/} produce the canonical dataset.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Mapping between Official DSEC Source Files and Standardized Processed Tables}
+\label{tab:data}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{3.8cm}}
+\toprule
+Data Tier & Raw Folder and Count & Core Variables & Processed Output \\
+\midrule
+Micro e-payment, dependent & \texttt{02\_e\_payment\_raw/}, 22 \texttt{.xlsx} files & Cumulative, YoY, and MoM percentage changes for 6 food, 9 retail sub-sectors, and 2 totals, Jan 2025--Oct 2026 with 2024 backcast & \texttt{epayment\_\allowbreak{}panel\_\allowbreak{}long.csv}, $578\times43$; wide index tables, $34\times17$ \\
+Monthly macro drivers, independent & \texttt{01\_macro\_\allowbreak{}monthly/}, 10 \texttt{.csv} files & Total, same-day, and package-tour arrivals; hotel occupancy, guests, and stay length; cross-border vehicles; outbound residents; CPI, from Jan 2019, analyzed from Jan 2024 & \texttt{macro\_\allowbreak{}monthly\_\allowbreak{}master.csv}, $94\times30$ \\
+Quarterly macro benchmarks & \texttt{03\_macro\_\allowbreak{}quarterly/}, 6 \texttt{.csv} files & Retail sales value, total/shopping/overnight/same-day visitor per-capita spending, and gross gaming revenue through 2026 Q3 & \texttt{macro\_\allowbreak{}quarterly\_\allowbreak{}master.csv}, $31\times11$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To handle shifted Excel headers, missing tokens such as \texttt{0\#} and \texttt{..}, and rate-only releases, the pipeline parses sheets by header keywords, disambiguates food and retail ``Others'' series, chain-links nominal indices from Jan 2025 $=100$ via $I_{i,t}=I_{i,t-1}(1+\text{MoM}_{i,t}/100)$, and backcasts 2024 levels via $I_{i,t-12}=I_{i,t}/(1+\text{YoY}_{i,t}/100)$ to form a \textbf{34-month} panel. We deflate each month using the CPI rebased to Jan 2025 and take logs. The panel contains these indices alongside \textbf{lunar-aligned} Chinese New Year, Golden Week, and summer dummies, with \textbf{zero missing values}.
+
+Against official Jan--Oct 2026 YoY rates across 17 series, \textbf{170 validation points} show a \textbf{median absolute error of 0.56~pp}, with \textbf{65.9\%} within 1.0~pp and 77.6\% within 2.0~pp. The maximum gap was 21.52~pp. Rounding alone cannot explain the largest discrepancies in Western restaurants and leather goods. We use published cumulative rates for the descriptive comparison and repeat the models excluding the 2024 backcast. E-payments exclude cash.

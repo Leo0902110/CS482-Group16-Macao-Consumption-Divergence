@@ -1,0 +1,51 @@
+% Section 4 & 5 — Module 5 (Liu Fuzheng, 1230025156)
+
+\section*{4. Model Evaluation and Diagnostics}
+
+\subsection*{4.1 Computational replication}
+To audit Sections~3.2 and 3.3, this module \textbf{reconstructs clustering inputs and regression matrices directly from processed master tables}, auditing multicollinearity, residual diagnostics, out-of-sample CV, and clustering stability across the exact $n=34$ sample and 11 representative series. Independent estimates of max VIF, DW, silhouette scores, and CV RMSE match Sections~3.2 and 3.3 \textbf{identically}.
+
+\subsection*{4.2 Regression Diagnostics and time-series validation}
+All six predictors maintain $\text{VIF}<5$, peaking at \textbf{4.42} for cross-border vehicles and 4.41 for same-day share, and dropping to 2.10 in the 22-month window. Shapiro--Wilk tests do not reject normality for the 11 series at the 5\% level, $p\ge0.100$; Jarque--Bera concurs except for Chinese restaurants, $p=0.023$. DW statistics span $0.50$--$2.04$: high-elasticity series show positive autocorrelation, 0.60 for Camp~1 and 0.50 for cosmetics, while cafes at 1.76 and pharmacies at 2.04 approach 2, justifying HAC standard errors. Only fast food rejects homoskedasticity on Breusch--Pagan, $p=0.012$.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Residual diagnostics and tuning-fold errors for representative series, $n=34$, max VIF $=4.42$}
+\label{tab:diagnostics}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.75cm} c c c c c c}
+\toprule
+Target Series & DW & Shapiro $p$ & BP $p$ & OLS CV RMSE & Ridge CV RMSE & RMSE change \\
+\midrule
+Camp 1 Mean, Tourism-Elastic & 0.603 & 0.973 & 0.436 & 0.1998 & \textbf{0.1592} & $-20.3\%$ \\
+\quad Cosmetics \& Sanitary & 0.504 & 0.972 & 0.640 & 0.1874 & \textbf{0.1486} & $-20.7\%$ \\
+\quad Watches \& Jewellery & 1.071 & 0.794 & 0.185 & 0.2233 & \textbf{0.1836} & $-17.8\%$ \\
+Camp 2 Mean, Local-Demand & 1.262 & 0.426 & 0.877 & 0.0626 & \textbf{0.0572} & $-8.6\%$ \\
+\quad Local Cafe, Congee & 1.756 & 0.891 & 0.318 & 0.0656 & \textbf{0.0475} & $-27.6\%$ \\
+\quad Pharmacy & 2.041 & 0.612 & 0.360 & 0.1230 & \textbf{0.0989} & $-19.6\%$ \\
+Camp 3 Mean, Pressured & 1.131 & 0.872 & 0.056 & 0.0845 & \textbf{0.0763} & $-9.7\%$ \\
+\quad Chinese Restaurant & 1.172 & 0.100 & 0.334 & 0.1232 & \textbf{0.0788} & $-36.0\%$ \\
+\quad Department Store & 1.343 & 0.857 & 0.223 & 0.1705 & \textbf{0.1187} & $-30.4\%$ \\
+\quad Fast-food Restaurant & 1.795 & 0.152 & 0.012 & 0.0839 & \textbf{0.0500} & $-40.4\%$ \\
+Footwear, C4 Extreme & 1.262 & 0.588 & 0.416 & 0.1508 & \textbf{0.1395} & $-7.5\%$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\raggedright\scriptsize Note: RMSE and MAE are computed on log scale; MAPE on exponentiated real indices improves consistently, e.g., fast food $6.2\%\to4.3\%$. CV uses 5-fold expanding \texttt{TimeSeriesSplit}.
+\end{table}
+
+Ridge reduced RMSE by 7.5--40.4\% across all 11 series (Table~\ref{tab:diagnostics}). The same five expanding-window folds were used to select the penalty and report the error, so these gains may be optimistic.
+
+\subsection*{4.3 Cluster stability}
+At $K=2$, Ward yielded the highest silhouette (0.397), a Davies--Bouldin index of 0.918 and a Calinski--Harabasz score of 13.40 \cite{davies1979,calinski1974}. Ward and K-means agreed for $K=2$--8. At $K=4$, removing the 2024 backcast preserved every assignment. Omitting individual months gave a mean adjusted Rand index of 0.987 but a minimum of 0.551 \cite{hubert1985}. The four-group split is useful for describing sectors, although individual months can influence it.
+
+\section*{5. Conclusions and implications}
+\textbf{RQ1.} Rising arrivals coincided with growth in cosmetics and jewellery and contraction in department stores, leather goods and Chinese restaurants. The two-group split had the strongest statistical support.
+
+\textbf{RQ2.} Same-day share was more strongly associated with C1 than C2, and hotel guest numbers with C3 than C2. Vehicle traffic was negatively associated with C3 in the full sample, but its contrast with C2 fell short of significance at 5\%. The 34 monthly observations and residual autocorrelation limit inference. Unmeasured trends, cash sales and omitted variables preclude causal attribution.
+
+\textbf{RQ3.} Across 11 quarters (2024 Q1--2026 Q3), the quarterly average retail e-payment index tracked retail sales ($r=0.949$, $p<0.0001$). Department stores and C3 correlated with shopping expenditure per visitor at 0.663 and 0.748, and with expenditure per overnight visitor at 0.363 and 0.630. Overnight visitors spent 4.0--7.2 times as much per person as same-day visitors. These are contemporaneous comparisons; forecasting performance remains untested.
+
+\textbf{Practical use.} Retailers could pilot offers for short-stay shoppers and evaluate sales by sector. Policy makers could test overnight-stay incentives against spending outcomes as well as arrivals. A proposed monthly monitor would flag three consecutive months of contraction. Before deployment, we would reconcile large index discrepancies, evaluate forecasts on separate rolling test folds, and test for unit roots and cointegration.
